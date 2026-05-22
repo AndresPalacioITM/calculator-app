@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentación — Calculadora Web</title>
+  <style>
+    /* ─── Reset & Base ───────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 3rem 2.5rem;
+    }
+
+    /* ─── Tipografía ─────────────────────────────────── */
+    h1 {
+      font-size: 2.2rem;
+      color: #1a1a2e;
+      border-bottom: 4px solid #ff9f43;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #1a1a2e;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-left: 0.75rem;
+      border-left: 4px solid #00d2ff;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #2d2d44;
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    p { margin-bottom: 0.9rem; }
+
+    a {
+      color: #0077cc;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* ─── Listas ─────────────────────────────────────── */
+    ul, ol { margin: 0.5rem 0 1rem 1.8rem; }
+    li { margin-bottom: 0.35rem; }
+
+    /* ─── Tabla ──────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.65rem 1rem;
+      text-align: left;
+    }
+
+    th {
+      background: #1a1a2e;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) { background: #f1f3f5; }
+
+    /* ─── Código ─────────────────────────────────────── */
+    code {
+      background: #e9ecef;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    }
+
+    pre {
+      background: #1a1a2e;
+      color: #e8e8f0;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.8rem 0 1.2rem;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* ─── Cards ──────────────────────────────────────── */
+    .card {
+      background: #f1f3f5;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+      border-left: 5px solid #00d2ff;
+    }
+
+    .card.warn {
+      border-left-color: #ff9f43;
+      background: #fff8f0;
+    }
+
+    .card.ok {
+      border-left-color: #00c853;
+      background: #f0faf4;
+    }
+
+    .card-icon {
+      font-size: 1.3rem;
+      margin-right: 0.5rem;
+    }
+
+    /* ─── Enlaces destacados ──────────────────────────── */
+    .link-block {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #f1f3f5;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      margin: 0.4rem 0;
+    }
+
+    .link-block .label {
+      font-weight: 600;
+      min-width: 110px;
+      color: #495057;
+    }
+
+    /* ─── AI Cards ───────────────────────────────────── */
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .ai-card {
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 12px;
+      padding: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .ai-card h4 {
+      color: #1a1a2e;
+      margin-bottom: 0.3rem;
+      font-size: 1.05rem;
+    }
+
+    .ai-card .role {
+      display: inline-block;
+      background: #00d2ff;
+      color: #1a1a2e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .ai-card .desc {
+      font-size: 0.9rem;
+      color: #495057;
+    }
+
+    .ai-card .model {
+      font-size: 0.8rem;
+      color: #868e96;
+      margin-top: 0.4rem;
+      font-family: monospace;
+    }
+
+    /* ─── Badge ──────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge.tech { background: #e7f5ff; color: #1971c2; }
+    .badge.ai    { background: #f3f0ff; color: #7048e8; }
+    .badge.done  { background: #d3f9d8; color: #2b8a3e; }
+
+    /* ─── Separador ──────────────────────────────────── */
+    hr {
+      border: none;
+      border-top: 2px solid #e9ecef;
+      margin: 2rem 0;
+    }
+
+    /* ─── Meta ───────────────────────────────────────── */
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      color: #868e96;
+    }
+
+    .meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+    /* ─── Print ──────────────────────────────────────── */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+        font-size: 11pt;
+      }
+      .container {
+        box-shadow: none;
+        padding: 1.5rem;
+        border-radius: 0;
+      }
+      .ai-card { break-inside: avoid; }
+      pre { break-inside: avoid; }
+      table { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- PORTADA -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h1>📐 Calculadora Web — Documentación del Proyecto</h1>
+
+  <div class="meta">
+    <span>📅 <strong>Fecha:</strong> 22 de mayo de 2026</span>
+    <span>👤 <strong>Autor:</strong> AndresPalacioITM</span>
+    <span>🏷️ <span class="badge done">v1.0.0</span></span>
+  </div>
+
+  <div class="card ok">
+    <span class="card-icon">✅</span>
+    <strong>Proyecto completo:</strong> Calculadora web funcional, con control de versiones en GitHub y despliegue en Vercel.
+  </div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- 1. INTRODUCCIÓN -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h2>1. Introducción</h2>
+  <p>
+    Este proyecto consiste en una <strong>calculadora web</strong> construida con tecnologías web estándar
+    (HTML, CSS y JavaScript). Incluye operaciones aritméticas básicas, soporte de teclado, diseño responsive
+    y una interfaz moderna con tema oscuro.
+  </p>
+  <p>
+    El proyecto se gestiona con <strong>Git</strong> para control de versiones, se aloja en
+    <strong>GitHub</strong> y se despliega automáticamente en <strong>Vercel</strong>.
+  </p>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- 2. TECNOLOGÍAS -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h2>2. Tecnologías Utilizadas</h2>
+
+  <table>
+    <thead>
+      <tr><th>Tecnología</th><th>Versión</th><th>Propósito</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>HTML5</td><td>—</td><td>Estructura de la interfaz gráfica</td></tr>
+      <tr><td>CSS3</td><td>—</td><td>Estilos visuales, layout responsive y animaciones</td></tr>
+      <tr><td>JavaScript (ES6+)</td><td>—</td><td>Lógica de la calculadora, eventos de teclado y manejo de estado</td></tr>
+      <tr><td>Git</td><td>2.50.1</td><td>Control de versiones</td></tr>
+      <tr><td>GitHub</td><td>—</td><td>Alojamiento del repositorio remoto</td></tr>
+      <tr><td>GitHub CLI (gh)</td><td>2.92.0</td><td>Creación y gestión del repositorio desde terminal</td></tr>
+      <tr><td>Vercel</td><td>—</td><td>Plataforma de despliegue (hosting estático)</td></tr>
+      <tr><td>Vercel CLI</td><td>54.1.0</td><td>Despliegue desde línea de comandos</td></tr>
+      <tr><td>Node.js</td><td>24.15.0</td><td>Entorno de ejecución para herramientas auxiliares</td></tr>
+      <tr><td>npm</td><td>11.12.1</td><td>Gestor de paquetes para herramientas auxiliares</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- 3. INTELIGENCIAS ARTIFICIALES -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h2>3. Inteligencia Artificial Utilizada</h2>
+  <p>
+    Este proyecto fue desarrollado con la asistencia de las siguientes inteligencias artificiales,
+    cada una cumpliendo un rol específico en el flujo de trabajo:
+  </p>
+
+  <div class="ai-grid">
+    <div class="ai-card">
+      <h4>OpenCode (Gentle AI)</h4>
+      <div class="role">Orquestador principal</div>
+      <div class="desc">
+        Coordinó todo el flujo de trabajo: planificación, delegación de tareas a sub-agentes,
+        gestión del estado del proyecto y comunicación con el usuario. Actuó como "cerebro central"
+        que decidió qué hacer en cada paso.
+      </div>
+      <div class="model">Modelo: deepseek-v4-flash-free</div>
+    </div>
+
+    <div class="ai-card">
+      <h4>OpenCode — Sub-agentes</h4>
+      <div class="role">Ejecutores especializados</div>
+      <div class="desc">
+        Agentes especializados que ejecutaron tareas concretas: crear archivos, escribir código,
+        ejecutar comandos de Git, y desplegar en Vercel. Cada uno con un contexto limpio y
+        un objetivo específico.
+      </div>
+      <div class="model">Modelo: deepseek-v4-flash-free (múltiples instancias)</div>
+    </div>
+
+    <div class="ai-card">
+      <h4>Engram (Memoria Persistente)</h4>
+      <div class="role">Sistema de memoria</div>
+      <div class="desc">
+        Módulo de memoria persistente que registra decisiones, configuraciones y descubrimientos
+        para mantener contexto entre sesiones. Permite que el orquestador recuerde lo que se hizo
+        incluso después de reinicios o compactaciones de contexto.
+      </div>
+      <div class="model">Sistema integrado de OpenCode</div>
+    </div>
+
+    <div class="ai-card">
+      <h4>Gentle AI — Skills Registry</h4>
+      <div class="role">Biblioteca de habilidades</div>
+      <div class="desc">
+        Conjunto de skills instalables que definen cómo ejecutar tareas específicas
+        (control de versiones, PRs, verificación, etc.). Cada skill es un conjunto de instrucciones
+        que el orquestador inyecta en los sub-agentes según la tarea.
+      </div>
+      <div class="model">Skills: sdd-init, sdd-explore, sdd-propose, sdd-spec, sdd-design, sdd-tasks, sdd-apply, sdd-verify, sdd-archive, branch-pr, chained-pr, work-unit-commits, comment-writer, cognitive-doc-design, go-testing, issue-creation, judgment-day, skill-creator, skill-registry, customize-opencode, find-skills</div>
+    </div>
+
+    <div class="ai-card">
+      <h4>Vercel AI Platform</h4>
+      <div class="role">Infraestructura de despliegue</div>
+      <div class="desc">
+        Plataforma que detectó automáticamente el tipo de proyecto (estático), ejecutó el build
+        y desplegó la calculadora en su CDN global. Proporcionó URL de producción y alias
+        amigable.
+      </div>
+      <div class="model">Infraestructura Vercel (serverless + CDN)</div>
+    </div>
+  </div>
+
+  <h3>3.1. Rol de cada IA en el flujo de trabajo</h3>
+
+  <table>
+    <thead>
+      <tr><th>#</th><th>Fase</th><th>IA / Herramienta</th><th>Rol</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Recepción del requerimiento</td>
+        <td>OpenCode (Orquestador)</td>
+        <td>Interpretó la solicitud del usuario, planificó los pasos y creó la lista de tareas</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Creación de la calculadora</td>
+        <td>OpenCode (Sub-agente escritor)</td>
+        <td>Escribió los archivos <code>index.html</code>, <code>style.css</code> y <code>script.js</code></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Inicialización de Git</td>
+        <td>OpenCode (Sub-agente Git)</td>
+        <td>Ejecutó <code>git init</code>, creó <code>.gitignore</code> e hizo el primer commit</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Autenticación GitHub</td>
+        <td>GitHub CLI + OpenCode</td>
+        <td>OpenCode instaló gh CLI y configuró el token de acceso; gh creó el repo remoto</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Push a GitHub</td>
+        <td>Git + OpenCode</td>
+        <td>OpenCode configuró las credenciales de Git; Git realizó el push al repositorio remoto</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Despliegue en Vercel</td>
+        <td>Vercel CLI + OpenCode</td>
+        <td>OpenCode ejecutó <code>vercel --prod</code>; Vercel detectó el proyecto estático y lo desplegó</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Documentación</td>
+        <td>OpenCode (Orquestador)</td>
+        <td>Recopiló toda la información del proceso y generó este documento HTML</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- 4. ARQUITECTURA -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h2>4. Arquitectura de la Aplicación</h2>
+
+  <h3>4.1. Estructura de Archivos</h3>
+  <pre><code>calculator-app/
+├── index.html          # Página principal (interfaz de la calculadora)
+├── style.css           # Estilos visuales (tema oscuro, responsive)
+├── script.js           # Lógica de la calculadora (estado, operaciones, teclado)
+├── documentacion.html  # Este documento
+└── .gitignore          # Archivos ignorados por Git</code></pre>
+
+  <h3>4.2. Funcionalidades de la Calculadora</h3>
+  <table>
+    <thead>
+      <tr><th>Función</th><th>Descripción</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Suma (+)</td><td>Suma de dos números</td></tr>
+      <tr><td>Resta (−)</td><td>Resta de dos números</td></tr>
+      <tr><td>Multiplicación (×)</td><td>Multiplicación de dos números</td></tr>
+      <tr><td>División (÷)</td><td>División de dos números (con protección contra división por cero)</td></tr>
+      <tr><td>Porcentaje (%)</td><td>Convierte el número actual a porcentaje (÷100)</td></tr>
+      <tr><td>Borrado total (C)</td><td>Reinicia la calculadora al estado inicial</td></tr>
+      <tr><td>Borrado parcial (⌫)</td><td>Elimina el último dígito ingresado</td></tr>
+      <tr><td>Operaciones encadenadas</td><td>Permite realizar múltiples operaciones sin presionar =</td></tr>
+      <tr><td>Soporte de teclado</td><td>Números (0-9), Enter, Backspace, Escape, operadores (+,-,*,/), punto (.)</td></tr>
+      <tr><td>Diseño responsive</td><td>Se adapta a pantallas de escritorio y móviles</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.3. Flujo de Datos</h3>
+  <pre><code>Usuario (click o teclado)
+    │
+    ▼
+Event Listener (script.js)
+    │
+    ├── inputDigit() / inputDecimal()  → actualiza state.currentValue
+    ├── setOperation(op)              → guarda op + previousValue, limpia display
+    ├── evaluate()                    → compute(a, b, op) → muestra resultado
+    └── clearAll() / backspace()      → reinicia o recorta state.currentValue
+    │
+    ▼
+updateDisplay() → DOM (display)</code></pre>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- 5. PASO A PASO -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h2>5. Proceso Paso a Paso</h2>
+
+  <ol>
+    <li>
+      <strong>Recepción del requerimiento</strong> — El usuario solicitó una calculadora web con
+      interfaz gráfica, despliegue en Vercel, GitHub para control de versiones, documentación
+      detallada con las IAs utilizadas y sus roles.
+    </li>
+    <li>
+      <strong>Verificación del entorno</strong> — Se comprobó la disponibilidad de Git, Node.js,
+      npm y Vercel CLI. Se detectó que GitHub CLI (gh) no estaba instalado.
+    </li>
+    <li>
+      <strong>Creación del proyecto</strong> — Se creó el directorio <code>calculator-app</code>
+      y se escribieron los tres archivos de la aplicación:
+      <ul>
+        <li><code>index.html</code> — estructura HTML con la cuadrícula de botones y display</li>
+        <li><code>style.css</code> — tema oscuro, diseño responsive, animaciones en botones</li>
+        <li><code>script.js</code> — máquina de estados para la calculadora, operaciones, eventos de teclado</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Inicialización de Git</strong> — Se ejecutó <code>git init</code>, se creó
+      <code>.gitignore</code> y se realizó el primer commit:
+      <code>feat: create calculator app with HTML, CSS, and JS</code>
+    </li>
+    <li>
+      <strong>Instalación de GitHub CLI</strong> — Se instaló <code>gh</code> versión 2.92.0
+      mediante <code>winget</code> (Windows Package Manager).
+    </li>
+    <li>
+      <strong>Autenticación GitHub</strong> — El usuario proporcionó un Personal Access Token (PAT)
+      de GitHub, que se configuró en la CLI para autenticar la sesión.
+    </li>
+    <li>
+      <strong>Creación del repositorio remoto</strong> — Se creó el repositorio
+      <code>AndresPalacioITM/calculator-app</code> en GitHub (público) y se vinculó como
+      origen remoto.
+    </li>
+    <li>
+      <strong>Push a GitHub</strong> — Se configuraron las credenciales de Git y se realizó
+      el push del commit inicial al remoto.
+    </li>
+    <li>
+      <strong>Despliegue en Vercel</strong> — Se ejecutó <code>vercel --prod --yes</code>.
+      Vercel detectó automáticamente que era un proyecto estático, lo construyó y lo desplegó
+      en su CDN global. Se asignó una URL de producción y un alias amigable.
+    </li>
+    <li>
+      <strong>Vinculación GitHub-Vercel</strong> — Vercel conectó automáticamente el repositorio
+      de GitHub, lo que permite despliegues automáticos futuros con cada push a la rama principal.
+    </li>
+    <li>
+      <strong>Configuración del repositorio</strong> — Se actualizó la descripción y la URL
+      del sitio (homepage) en GitHub para apuntar al deploy de Vercel.
+    </li>
+    <li>
+      <strong>Documentación</strong> — Se generó este documento HTML con toda la información
+      del proyecto, las tecnologías usadas, el detalle de las IAs y sus roles, y el paso a
+      paso completo.
+    </li>
+  </ol>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- 6. ENLACES -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h2>6. Enlaces</h2>
+
+  <div class="link-block">
+    <span class="label">📦 GitHub</span>
+    <a href="https://github.com/AndresPalacioITM/calculator-app" target="_blank">
+      https://github.com/AndresPalacioITM/calculator-app
+    </a>
+  </div>
+
+  <div class="link-block">
+    <span class="label">🚀 Vercel</span>
+    <a href="https://calculator-app-ochre-delta.vercel.app" target="_blank">
+      https://calculator-app-ochre-delta.vercel.app
+    </a>
+  </div>
+
+  <div class="card warn" style="margin-top: 1.5rem;">
+    <span class="card-icon">💡</span>
+    <strong>Nota:</strong> Cada vez que se hace push a la rama <code>master</code> en GitHub,
+    Vercel redeploya automáticamente el sitio. No hace falta ejecutar nada manualmente.
+  </div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- 7. COMANDOS ÚTILES -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h2>7. Comandos Útiles</h2>
+
+  <table>
+    <thead>
+      <tr><th>Acción</th><th>Comando</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Clonar el repositorio</td>
+        <td><code>git clone https://github.com/AndresPalacioITM/calculator-app.git</code></td>
+      </tr>
+      <tr>
+        <td>Ver cambios locales</td>
+        <td><code>git status</code></td>
+      </tr>
+      <tr>
+        <td>Hacer commit</td>
+        <td><code>git add -A && git commit -m "mensaje"</code></td>
+      </tr>
+      <tr>
+        <td>Subir cambios</td>
+        <td><code>git push</code></td>
+      </tr>
+      <tr>
+        <td>Desplegar manualmente</td>
+        <td><code>vercel --prod</code></td>
+      </tr>
+      <tr>
+        <td>Abrir localmente</td>
+        <td>Abrir <code>index.html</code> en cualquier navegador</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- 8. CONCLUSIONES -->
+  <!-- ════════════════════════════════════════════════ -->
+  <h2>8. Conclusiones</h2>
+  <p>
+    Este proyecto demuestra un flujo de trabajo moderno y eficiente para el desarrollo de
+    aplicaciones web pequeñas:
+  </p>
+  <ul>
+    <li>Una <strong>IA orquestadora</strong> (OpenCode + Gentle AI) planifica, coordina y delega</li>
+    <li><strong>Sub-agentes especializados</strong> ejecutan tareas concretas con contexto limpio</li>
+    <li><strong>Control de versiones</strong> con Git y GitHub para trazabilidad y colaboración</li>
+    <li><strong>Despliegue automatizado</strong> con Vercel, incluyendo integración continua</li>
+    <li><strong>Documentación viva</strong> que registra no solo el qué, sino el cómo y con qué herramientas</li>
+  </ul>
+  <p>
+    El resultado es una calculadora web funcional, accesible desde cualquier navegador,
+    con código fuente disponible en GitHub y actualizaciones automáticas en cada push.
+  </p>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ════════════════════════════════════════════════ -->
+  <hr />
+  <p style="text-align: center; color: #868e96; font-size: 0.85rem;">
+    Documento generado el 22 de mayo de 2026 — Proyecto Calculator App
+  </p>
+
+</div>
+
+</body>
+</html>
